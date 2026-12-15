@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-meyasu-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMeyasu",
+  "ontologySha256": "27bee751741f7a1de7a7f3c4cc60cd5ebfa9c760da318647337eaae450c522f8",
+  "ontologyMetadataSha256": "72116e408b9dd3f169d71144c1dc7a25523c00e294829e821848f67ad7ec22fb",
+  "sdkTreeSha256": "dc547a9799e71de8ab21734e9f8320f7b7f7a90ef30e442ce734f01e026e269c",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b9beb5768c229a9826f8c3890e1e0b689a2dbc12e8a7816ea07a36223b7dfaf2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9493e754305c6090cb54960e5099c5e6afa606d3bed1ffa0d5dd08c6e09c29c1"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "11f87a395b5f84a6ed8e5ea2df84b7d943274a9dc43ef405b897699b337f8707"
+    },
+    {
+      "path": "sdk/ontology/actions/completeSynthesisRun.ts",
+      "sha256": "017fba83ea00c6477367d3a96eb73b5a2f2aca139622e62d223674f6dd51f2dc"
+    },
+    {
+      "path": "sdk/ontology/actions/fuseObservationIntoCard.ts",
+      "sha256": "37a8ad98404331b964ce55f5ff6930507ca7b0b364013b9c3a08958a9c179ef9"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateSynthesisRun.ts",
+      "sha256": "bf7254a0e3890fa1a26d20521138cfa21e942a55ecf6b94b3e55a311f653eac8"
+    },
+    {
+      "path": "sdk/ontology/actions/publishTransparencyCard.ts",
+      "sha256": "3d5d042dc9b5e148a7cdadb79a45fff0d070a226762f52aae6b031369f529533"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "9d9d66527c441e1f7d644e868aeb836a1cd9743b016a7e43f0a65bd4d96c5e54"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCohortMembership.ts",
+      "sha256": "af8ea228bfd0f81924ace8f89dbb1a38192215286d7bb79221514f9c206aef9a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "69e56facfdb7394efcfa89f66f0f3c111a93b70151433c16a1e4a496c4826f6f"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "80b7b154b71b458e01a767a4ecfebb6dfe741e14a62d2ff380d1a19ce09e30eb"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLogEntry.ts",
+      "sha256": "a36532ef53f3f26681dbb9739a608671b380e5ce5fe407900696c9bf3f99084a"
+    },
+    {
+      "path": "sdk/ontology/objects/BuyerTransparencyCard.ts",
+      "sha256": "32350596e10b73613d753d126ec860e3e3747a68d36bda3a3a9b75bd2e5b5f30"
+    },
+    {
+      "path": "sdk/ontology/objects/CohortMembership.ts",
+      "sha256": "3248b2246aa075edd527eec8150da76fa9f37896a0f44d22a907fd4b7ec9af3b"
+    },
+    {
+      "path": "sdk/ontology/objects/KakakuObservation.ts",
+      "sha256": "86d2bfc0484a01063887b2891e93d2834ec4e596ab4982bbc43d464b00a56e12"
+    },
+    {
+      "path": "sdk/ontology/objects/MitooshiForecastBand.ts",
+      "sha256": "855451b56ab112166bbdd918cf15d95b469b6b29627b8ae4962b974a9a915d39"
+    },
+    {
+      "path": "sdk/ontology/objects/SynthesisPipelineRun.ts",
+      "sha256": "431f0cefa171d8215ae798737e0bc88bfabfd141143843c1ef123e8c01dc6d5c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
