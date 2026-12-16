@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KakakuObservation } from './KakakuObservation.js';
-import type { BuyerTransparencyCard } from './BuyerTransparencyCard.js';
+import type { SynthesisPipelineRun } from './SynthesisPipelineRun.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +19,7 @@ export namespace MitooshiForecastBand {
   export type PropertyKeys =
     | 'bandId'
     | 'bandTimestamp'
+    | 'canonicalTargetId'
     | 'confidenceLevel'
     | 'createdAt'
     | 'egressPermitted'
@@ -27,14 +27,14 @@ export namespace MitooshiForecastBand {
     | 'forecastHorizon'
     | 'governanceStatus'
     | 'lowerBound'
-    | 'observationId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'upperBound'
     | 'validationDigest';
 
   export interface Links {
-    readonly informedCards: BuyerTransparencyCard.ObjectSet;
-    readonly sourceObservations: $SingleLinkAccessor<KakakuObservation>;
+    readonly sourceBands: SynthesisPipelineRun.ObjectSet;
   }
 
   export interface Props {
@@ -50,6 +50,12 @@ export namespace MitooshiForecastBand {
      *   display name: 'BandTimestamp'
      */
     readonly bandTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +101,15 @@ export namespace MitooshiForecastBand {
     /**
      *   property status: active
      *
-     *   display name: 'ObservationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +158,7 @@ export interface MitooshiForecastBand extends $ObjectTypeDefinition {
     strictProps: MitooshiForecastBand.StrictProps;
     requiredProps: 'bandId';
     apiName: 'MitooshiForecastBand';
-    description: 'A directional forecast band from the Mitooshi dataset, expressing uncertainty ranges rather than point predictions.';
+    description: 'A supply-resilience forecast band from the Mitooshi system, providing directional uncertainty ranges rather than point predictions.';
     displayName: 'Mitooshi Forecast Band';
     icon: {
       type: 'blueprint';
@@ -155,14 +167,13 @@ export interface MitooshiForecastBand extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      informedCards: $ObjectMetadata.Link<BuyerTransparencyCard, true>;
-      sourceObservations: $ObjectMetadata.Link<KakakuObservation, false>;
+      sourceBands: $ObjectMetadata.Link<SynthesisPipelineRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'bandId';
@@ -180,6 +191,12 @@ export interface MitooshiForecastBand extends $ObjectTypeDefinition {
        *   display name: 'BandTimestamp'
        */
       bandTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +242,15 @@ export interface MitooshiForecastBand extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObservationId'
+       *   display name: 'OntologyVerificationState'
        */
-      observationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

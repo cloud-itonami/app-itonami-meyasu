@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { KakakuObservation } from './KakakuObservation.js';
+import type { MitooshiForecastBand } from './MitooshiForecastBand.js';
 import type { BuyerTransparencyCard } from './BuyerTransparencyCard.js';
-import type { AuditLogEntry } from './AuditLogEntry.js';
 import type { CohortMembership } from './CohortMembership.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,6 +20,9 @@ import type {
 
 export namespace SynthesisPipelineRun {
   export type PropertyKeys =
+    | 'bandCount'
+    | 'bandId'
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,20 +30,41 @@ export namespace SynthesisPipelineRun {
     | 'governanceStatus'
     | 'membershipId'
     | 'observationCount'
+    | 'observationId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'runId'
-    | 'seedSnapshotId'
     | 'startedAt'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: AuditLogEntry.ObjectSet;
-    readonly memberCohort: $SingleLinkAccessor<CohortMembership>;
+    readonly authorizingMembership: $SingleLinkAccessor<CohortMembership>;
+    readonly consumingRuns: $SingleLinkAccessor<KakakuObservation>;
+    readonly consumingRunsRef2: $SingleLinkAccessor<MitooshiForecastBand>;
     readonly producedCards: BuyerTransparencyCard.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BandCount'
+     */
+    readonly bandCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BandId'
+     */
+    readonly bandId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +110,27 @@ export namespace SynthesisPipelineRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'ObservationId'
      */
-    readonly runId: $PropType['string'];
+    readonly observationId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeedSnapshotId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly seedSnapshotId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunId'
+     */
+    readonly runId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -148,7 +185,7 @@ export interface SynthesisPipelineRun extends $ObjectTypeDefinition {
     strictProps: SynthesisPipelineRun.StrictProps;
     requiredProps: 'runId';
     apiName: 'SynthesisPipelineRun';
-    description: 'A single execution of the Meyasu synthesis pipeline, tracking inputs, outputs, and audit state for a deterministic run.';
+    description: 'A tracked execution of the synthesis pipeline that fuses Kakaku observations with Mitooshi forecast bands into transparency cards.';
     displayName: 'Synthesis Pipeline Run';
     icon: {
       type: 'blueprint';
@@ -157,20 +194,39 @@ export interface SynthesisPipelineRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLogEntry, true>;
-      memberCohort: $ObjectMetadata.Link<CohortMembership, false>;
+      authorizingMembership: $ObjectMetadata.Link<CohortMembership, false>;
+      consumingRuns: $ObjectMetadata.Link<KakakuObservation, false>;
+      consumingRunsRef2: $ObjectMetadata.Link<MitooshiForecastBand, false>;
       producedCards: $ObjectMetadata.Link<BuyerTransparencyCard, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BandCount'
+       */
+      bandCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BandId'
+       */
+      bandId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +272,27 @@ export interface SynthesisPipelineRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'ObservationId'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      observationId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeedSnapshotId'
+       *   display name: 'OntologyVerificationState'
        */
-      seedSnapshotId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunId'
+       */
+      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *

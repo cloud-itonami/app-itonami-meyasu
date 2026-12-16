@@ -17,29 +17,38 @@ import type {
 
 export namespace CohortMembership {
   export type PropertyKeys =
-    | 'cohortLabel'
+    | 'canonicalTargetId'
+    | 'cohortId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
     | 'joinedAt'
-    | 'memberCount'
     | 'membershipId'
+    | 'ontologyVerificationState'
+    | 'participantId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly scopedRuns: SynthesisPipelineRun.ObjectSet;
+    readonly authorizedRuns: SynthesisPipelineRun.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CohortLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cohortLabel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CohortId'
+     */
+    readonly cohortId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +88,27 @@ export namespace CohortMembership {
     /**
      *   property status: active
      *
-     *   display name: 'MemberCount'
-     */
-    readonly memberCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MembershipId'
      */
     readonly membershipId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParticipantId'
+     */
+    readonly participantId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface CohortMembership extends $ObjectTypeDefinition {
     strictProps: CohortMembership.StrictProps;
     requiredProps: 'membershipId';
     apiName: 'CohortMembership';
-    description: 'A membership record linking a buyer cohort to the synthesis pipeline, used in cross-repository integration testing between Kakaku and Mitooshi sources.';
+    description: 'A registration record linking a participant to a synthesis cohort for cross-repository data sharing between Kakaku and Mitooshi sources.';
     displayName: 'Cohort Membership';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface CohortMembership extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      scopedRuns: $ObjectMetadata.Link<SynthesisPipelineRun, true>;
+      authorizedRuns: $ObjectMetadata.Link<SynthesisPipelineRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'membershipId';
@@ -154,9 +175,15 @@ export interface CohortMembership extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CohortLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      cohortLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CohortId'
+       */
+      cohortId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +223,27 @@ export interface CohortMembership extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MemberCount'
-       */
-      memberCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MembershipId'
        */
       membershipId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParticipantId'
+       */
+      participantId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

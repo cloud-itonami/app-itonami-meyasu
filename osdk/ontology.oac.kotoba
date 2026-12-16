@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-meyasu")
   (:iri-base "https://itonami.cloud/ns/meyasu-price-spread-synthesis#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :meyasu-price-spread-synthesis/KakakuObservation
     (:extends [:kotoba/Resource])
-    (:implements [:meyasu-price-spread-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :meyasu-price-spread-synthesis/observationId)
-    (:required [:meyasu-price-spread-synthesis/observationId :meyasu-price-spread-synthesis/productCategory :meyasu-price-spread-synthesis/observedPrice :meyasu-price-spread-synthesis/observationTimestamp :meyasu-price-spread-synthesis/sourceRegion :meyasu-price-spread-synthesis/isVerified])
-    (:invariant "spreadRatio and resilienceScore must be computed from observation density and band width only; no single-point price prediction may appear i")
-    (:meaning "Core synthesis invariant ensuring that fused output reflects aggregate spread context without emitting trade recommendations or point foreca"))
+    (:required [:meyasu-price-spread-synthesis/observationId :meyasu-price-spread-synthesis/productCategory :meyasu-price-spread-synthesis/observedPrice :meyasu-price-spread-synthesis/observationTimestamp :meyasu-price-spread-synthesis/sourceRegion :meyasu-price-spread-synthesis/isAnomalous])
+    (:invariant "A synthesis run must consume at least one KakakuObservation and one MitooshiForecastBand before producing a BuyerTransparencyCard.")
+    (:meaning "Core domain concept governing the fusion of observed prices with forecast uncertainty bands"))
 
   (class :meyasu-price-spread-synthesis/MitooshiForecastBand
     (:extends [:kotoba/Resource])
-    (:implements [:meyasu-price-spread-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :meyasu-price-spread-synthesis/bandId)
-    (:required [:meyasu-price-spread-synthesis/bandId :meyasu-price-spread-synthesis/forecastHorizon :meyasu-price-spread-synthesis/lowerBound :meyasu-price-spread-synthesis/upperBound :meyasu-price-spread-synthesis/confidenceLevel :meyasu-price-spread-synthesis/bandTimestamp :meyasu-price-spread-synthesis/observationId])
-    (:invariant "A SynthesisPipelineRun must reference exactly one seedSnapshotId; any run with a null or mutable seed reference is invalid.")
-    (:meaning "Guards reproducibility of synthesis runs by binding each run to an immutable seed snapshot."))
+    (:required [:meyasu-price-spread-synthesis/bandId :meyasu-price-spread-synthesis/forecastHorizon :meyasu-price-spread-synthesis/lowerBound :meyasu-price-spread-synthesis/upperBound :meyasu-price-spread-synthesis/confidenceLevel :meyasu-price-spread-synthesis/bandTimestamp])
+    (:invariant "A BuyerTransparencyCard cannot be marked isPublished=true unless its validationDigest is non-empty and its producing SynthesisPipelineRun ha")
+    (:meaning "Governance concept ensuring buyer-facing artifacts are published only after validation"))
 
   (class :meyasu-price-spread-synthesis/BuyerTransparencyCard
     (:extends [:kotoba/Resource])
-    (:implements [:meyasu-price-spread-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :meyasu-price-spread-synthesis/cardId)
-    (:required [:meyasu-price-spread-synthesis/cardId :meyasu-price-spread-synthesis/spreadRatio :meyasu-price-spread-synthesis/resilienceScore :meyasu-price-spread-synthesis/generatedAt :meyasu-price-spread-synthesis/cardVersion :meyasu-price-spread-synthesis/isPublished :meyasu-price-spread-synthesis/bandId :meyasu-price-spread-synthesis/runId])
-    (:invariant "A CohortMembership linked to a SynthesisPipelineRun must not share observation data with runs that lack cohort scoping; integration test art")
-    (:meaning "Enforces that cross-repository cohort integration tests remain isolated from standalone synthesis runs."))
+    (:required [:meyasu-price-spread-synthesis/cardId :meyasu-price-spread-synthesis/title :meyasu-price-spread-synthesis/spreadSummary :meyasu-price-spread-synthesis/resilienceAssessment :meyasu-price-spread-synthesis/isPublished :meyasu-price-spread-synthesis/publishedAt :meyasu-price-spread-synthesis/runId :meyasu-price-spread-synthesis/entryId])
+    (:invariant "A SynthesisPipelineRun cannot execute in VALIDATE_AND_EXECUTE mode unless at least one active CohortMembership with egressPermitted=true exi")
+    (:meaning "Access control concept governing cross-repository data flow permissions"))
 
   (class :meyasu-price-spread-synthesis/SynthesisPipelineRun
     (:extends [:kotoba/Resource])
-    (:implements [:meyasu-price-spread-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :meyasu-price-spread-synthesis/runId)
-    (:required [:meyasu-price-spread-synthesis/runId :meyasu-price-spread-synthesis/seedSnapshotId :meyasu-price-spread-synthesis/startedAt :meyasu-price-spread-synthesis/completedAt :meyasu-price-spread-synthesis/status :meyasu-price-spread-synthesis/observationCount :meyasu-price-spread-synthesis/membershipId])
-    (:invariant "Every AuditLogEntry must have a non-null payloadHash; no existing entry may be modified after creation, only new entries may be appended.")
-    (:meaning "Ensures that audit log entries are append-only and tamper-evident through payload hashing."))
+    (:required [:meyasu-price-spread-synthesis/runId :meyasu-price-spread-synthesis/status :meyasu-price-spread-synthesis/startedAt :meyasu-price-spread-synthesis/completedAt :meyasu-price-spread-synthesis/observationCount :meyasu-price-spread-synthesis/bandCount :meyasu-price-spread-synthesis/observationId :meyasu-price-spread-synthesis/bandId :meyasu-price-spread-synthesis/membershipId])
+    (:invariant "Once an AuditLogEntry has isImmutable=true, no subsequent action may modify its payloadDigest or occurredAt fields.")
+    (:meaning "Compliance concept ensuring all governance actions are permanently recorded"))
 
   (class :meyasu-price-spread-synthesis/CohortMembership
     (:extends [:kotoba/Resource])
-    (:implements [:meyasu-price-spread-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :meyasu-price-spread-synthesis/membershipId)
-    (:required [:meyasu-price-spread-synthesis/membershipId :meyasu-price-spread-synthesis/cohortLabel :meyasu-price-spread-synthesis/joinedAt :meyasu-price-spread-synthesis/isActive :meyasu-price-spread-synthesis/memberCount])
-    (:invariant "A MitooshiForecastBand must always have lowerBound < upperBound and confidenceLevel in [0.0, 1.0]; collapsing a band to a point value is for")
-    (:meaning "Preserves the uncertainty semantics of Mitooshi forecast bands through the synthesis pipeline."))
+    (:required [:meyasu-price-spread-synthesis/membershipId :meyasu-price-spread-synthesis/cohortId :meyasu-price-spread-synthesis/participantId :meyasu-price-spread-synthesis/joinedAt :meyasu-price-spread-synthesis/isActive])
+    (:invariant "MitooshiForecastBand must always provide lowerBound and upperBound as a range; no property may encode a single-point price prediction.")
+    (:meaning "Domain constraint concept preventing the system from emitting trade recommendations or point predictions"))
 
   (class :meyasu-price-spread-synthesis/AuditLogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:meyasu-price-spread-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :meyasu-price-spread-synthesis/entryId)
-    (:required [:meyasu-price-spread-synthesis/entryId :meyasu-price-spread-synthesis/eventType :meyasu-price-spread-synthesis/occurredAt :meyasu-price-spread-synthesis/actorId :meyasu-price-spread-synthesis/payloadHash :meyasu-price-spread-synthesis/runId])
+    (:required [:meyasu-price-spread-synthesis/entryId :meyasu-price-spread-synthesis/actionType :meyasu-price-spread-synthesis/actorId :meyasu-price-spread-synthesis/occurredAt :meyasu-price-spread-synthesis/payloadDigest :meyasu-price-spread-synthesis/isImmutable])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An immutable audit record capturing a governance-relevant event in the Meyasu synthesis lifecycle."))
+    (:meaning "An immutable audit record capturing governance actions, data lineage, and provenance for transparency and compliance."))
 
-  (relation :meyasu-price-spread-synthesis/observationFeedsBand
+  (relation :meyasu-price-spread-synthesis/observationFeedsRun
     (:from :meyasu-price-spread-synthesis/KakakuObservation)
-    (:to :meyasu-price-spread-synthesis/MitooshiForecastBand)
+    (:to :meyasu-price-spread-synthesis/SynthesisPipelineRun)
     (:foreign-key :meyasu-price-spread-synthesis/observationId))
 
-  (relation :meyasu-price-spread-synthesis/bandInformsCard
+  (relation :meyasu-price-spread-synthesis/forecastBandFeedsRun
     (:from :meyasu-price-spread-synthesis/MitooshiForecastBand)
-    (:to :meyasu-price-spread-synthesis/BuyerTransparencyCard)
+    (:to :meyasu-price-spread-synthesis/SynthesisPipelineRun)
     (:foreign-key :meyasu-price-spread-synthesis/bandId))
 
-  (relation :meyasu-price-spread-synthesis/cardProducedByRun
+  (relation :meyasu-price-spread-synthesis/runProducesCard
     (:from :meyasu-price-spread-synthesis/SynthesisPipelineRun)
     (:to :meyasu-price-spread-synthesis/BuyerTransparencyCard)
     (:foreign-key :meyasu-price-spread-synthesis/runId))
 
-  (relation :meyasu-price-spread-synthesis/runAuditedByEntry
-    (:from :meyasu-price-spread-synthesis/SynthesisPipelineRun)
-    (:to :meyasu-price-spread-synthesis/AuditLogEntry)
-    (:foreign-key :meyasu-price-spread-synthesis/runId))
-
-  (relation :meyasu-price-spread-synthesis/cohortScopedToRun
+  (relation :meyasu-price-spread-synthesis/membershipAuthorizesRun
     (:from :meyasu-price-spread-synthesis/CohortMembership)
     (:to :meyasu-price-spread-synthesis/SynthesisPipelineRun)
     (:foreign-key :meyasu-price-spread-synthesis/membershipId))
 
-  (action :meyasu-price-spread-synthesis/fuse-observation-into-card
-    (:target :meyasu-price-spread-synthesis/BuyerTransparencyCard)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Synthesizes a new buyer-transparency card by fusing a Kakaku observation with its associated Mitooshi forecast band, computing spread ratio and resilience score."))
+  (relation :meyasu-price-spread-synthesis/auditRecordsAction
+    (:from :meyasu-price-spread-synthesis/AuditLogEntry)
+    (:to :meyasu-price-spread-synthesis/BuyerTransparencyCard)
+    (:foreign-key :meyasu-price-spread-synthesis/entryId))
 
-  (action :meyasu-price-spread-synthesis/publish-transparency-card
-    (:target :meyasu-price-spread-synthesis/BuyerTransparencyCard)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Marks a buyer-transparency card as published, making it available in the wire/viz output artifacts."))
+  (cross-relation :meyasu-price-spread-synthesis/meyasuPriceSpreadSynthesisToRepositoryAnchor
+    (:from :meyasu-price-spread-synthesis/KakakuObservation)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :meyasu-price-spread-synthesis/repositoryAnchorId))
+
+  (cross-relation :meyasu-price-spread-synthesis/meyasuPriceSpreadSynthesisToCanonicalParent
+    (:from :meyasu-price-spread-synthesis/KakakuObservation)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :meyasu-price-spread-synthesis/canonicalTargetId))
 
   (action :meyasu-price-spread-synthesis/initiate-synthesis-run
     (:target :meyasu-price-spread-synthesis/SynthesisPipelineRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new synthesis pipeline run from a deterministic seed snapshot, setting status to 'pending'."))
+    (:meaning "Creates a new synthesis pipeline run in 'initiated' status, specifying observation and band selection criteria."))
 
   (action :meyasu-price-spread-synthesis/complete-synthesis-run
     (:target :meyasu-price-spread-synthesis/SynthesisPipelineRun)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a synthesis pipeline run as completed, recording the completion timestamp and final observation count."))
+    (:meaning "Marks a synthesis pipeline run as completed, recording the final observation and band counts."))
 
-  (action :meyasu-price-spread-synthesis/register-cohort-membership
-    (:target :meyasu-price-spread-synthesis/CohortMembership)
+  (action :meyasu-price-spread-synthesis/fuse-observation-into-card
+    (:target :meyasu-price-spread-synthesis/BuyerTransparencyCard)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new cohort membership record linking a buyer cohort to the synthesis pipeline for integration testing."))
+    (:meaning "Fuses a Kakaku price observation with associated Mitooshi forecast bands into a buyer transparency card draft."))
+
+  (action :meyasu-price-spread-synthesis/publish-transparency-card
+    (:target :meyasu-price-spread-synthesis/BuyerTransparencyCard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a buyer transparency card to the public feed, setting the published flag and recording the publication timestamp."))
 
   (action :meyasu-price-spread-synthesis/record-audit-entry
     (:target :meyasu-price-spread-synthesis/AuditLogEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends an immutable audit log entry capturing a governance-relevant event in the synthesis lifecycle."))
+    (:meaning "Appends an immutable audit log entry capturing the actor, action type, and payload digest for governance provenance."))
+
+  (action :meyasu-price-spread-synthesis/register-cohort-membership
+    (:target :meyasu-price-spread-synthesis/CohortMembership)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new participant to a synthesis cohort, establishing egress permissions and activation status."))
 
 )

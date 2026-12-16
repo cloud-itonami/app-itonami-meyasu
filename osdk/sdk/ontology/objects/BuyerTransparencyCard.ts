@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MitooshiForecastBand } from './MitooshiForecastBand.js';
 import type { SynthesisPipelineRun } from './SynthesisPipelineRun.js';
+import type { AuditLogEntry } from './AuditLogEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,45 +18,42 @@ import type {
 
 export namespace BuyerTransparencyCard {
   export type PropertyKeys =
-    | 'bandId'
+    | 'canonicalTargetId'
     | 'cardId'
-    | 'cardVersion'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entryId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
     | 'isPublished'
-    | 'resilienceScore'
+    | 'ontologyVerificationState'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
+    | 'resilienceAssessment'
     | 'runId'
-    | 'spreadRatio'
+    | 'spreadSummary'
+    | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly auditTrail: $SingleLinkAccessor<AuditLogEntry>;
     readonly producingRun: $SingleLinkAccessor<SynthesisPipelineRun>;
-    readonly sourceBand: $SingleLinkAccessor<MitooshiForecastBand>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BandId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bandId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CardId'
      */
     readonly cardId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'CardVersion'
-     */
-    readonly cardVersion: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +69,15 @@ export namespace BuyerTransparencyCard {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntryId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
+     *   display name: 'ExecutionMode'
      */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +93,27 @@ export namespace BuyerTransparencyCard {
     /**
      *   property status: active
      *
-     *   display name: 'ResilienceScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly resilienceScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResilienceAssessment'
+     */
+    readonly resilienceAssessment: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,9 +123,15 @@ export namespace BuyerTransparencyCard {
     /**
      *   property status: active
      *
-     *   display name: 'SpreadRatio'
+     *   display name: 'SpreadSummary'
      */
-    readonly spreadRatio: $PropType['double'] | undefined;
+    readonly spreadSummary: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Title'
+     */
+    readonly title: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,7 +174,7 @@ export interface BuyerTransparencyCard extends $ObjectTypeDefinition {
     strictProps: BuyerTransparencyCard.StrictProps;
     requiredProps: 'cardId';
     apiName: 'BuyerTransparencyCard';
-    description: 'A synthesized card fusing Kakaku observations with Mitooshi forecast bands to present price-spread and supply-resilience context to buyers without emitting trade recommendations.';
+    description: 'A published synthesis artifact that presents fused price-spread and supply-resilience information to buyers without emitting trade recommendations.';
     displayName: 'Buyer Transparency Card';
     icon: {
       type: 'blueprint';
@@ -162,14 +183,14 @@ export interface BuyerTransparencyCard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      auditTrail: $ObjectMetadata.Link<AuditLogEntry, false>;
       producingRun: $ObjectMetadata.Link<SynthesisPipelineRun, false>;
-      sourceBand: $ObjectMetadata.Link<MitooshiForecastBand, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'cardId';
@@ -178,21 +199,15 @@ export interface BuyerTransparencyCard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BandId'
+       *   display name: 'CanonicalTargetId'
        */
-      bandId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CardId'
        */
       cardId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CardVersion'
-       */
-      cardVersion: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,15 +223,15 @@ export interface BuyerTransparencyCard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntryId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
+       *   display name: 'ExecutionMode'
        */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,9 +247,27 @@ export interface BuyerTransparencyCard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ResilienceScore'
+       *   display name: 'OntologyVerificationState'
        */
-      resilienceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResilienceAssessment'
+       */
+      resilienceAssessment: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,9 +277,15 @@ export interface BuyerTransparencyCard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SpreadRatio'
+       *   display name: 'SpreadSummary'
        */
-      spreadRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      spreadSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Title'
+       */
+      title: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

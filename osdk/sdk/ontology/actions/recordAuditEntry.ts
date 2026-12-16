@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordAuditEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    actionType: {
+      displayName: 'ActionType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     actorId: {
       displayName: 'ActorId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -35,12 +47,6 @@ export namespace recordAuditEntry {
       nullable: false;
       type: 'string';
     };
-    eventType: {
-      displayName: 'EventType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,20 +59,32 @@ export namespace recordAuditEntry {
       nullable: false;
       type: 'string';
     };
+    isImmutable: {
+      displayName: 'IsImmutable';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     occurredAt: {
       displayName: 'OccurredAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    payloadHash: {
-      displayName: 'PayloadHash';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    runId: {
-      displayName: 'RunId';
+    payloadDigest: {
+      displayName: 'PayloadDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,10 +104,14 @@ export namespace recordAuditEntry {
   };
 
   /**
-   * Appends an immutable audit log entry capturing a governance-relevant event in the synthesis lifecycle.
+   * Appends an immutable audit log entry capturing the actor, action type, and payload digest for governance provenance.
    */
   export interface Params {
+    readonly actionType: ActionParam.PrimitiveType<'string'>;
+
     readonly actorId: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,17 +119,19 @@ export namespace recordAuditEntry {
 
     readonly entryId: ActionParam.PrimitiveType<'string'>;
 
-    readonly eventType: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isImmutable?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly occurredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly payloadHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly payloadDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordAuditEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends an immutable audit log entry capturing a governance-relevant event in the synthesis lifecycle.
+     * Appends an immutable audit log entry capturing the actor, action type, and payload digest for governance provenance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordAuditEntry.Params,
@@ -132,29 +156,32 @@ export namespace recordAuditEntry {
 }
 
 /**
- * Appends an immutable audit log entry capturing a governance-relevant event in the synthesis lifecycle.
+ * Appends an immutable audit log entry capturing the actor, action type, and payload digest for governance provenance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} actionType
  * @param {ActionParam.PrimitiveType<"string">} actorId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entryId
- * @param {ActionParam.PrimitiveType<"string">} eventType
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isImmutable]
  * @param {ActionParam.PrimitiveType<"timestamp">} occurredAt
- * @param {ActionParam.PrimitiveType<"string">} [payloadHash]
- * @param {ActionParam.PrimitiveType<"string">} [runId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [payloadDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordAuditEntry extends ActionDefinition<recordAuditEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordAuditEntry';
-    description: 'Appends an immutable audit log entry capturing a governance-relevant event in the synthesis lifecycle.';
+    description: 'Appends an immutable audit log entry capturing the actor, action type, and payload digest for governance provenance.';
     displayName: 'Record Audit Entry';
     modifiedEntities: {
       AuditLogEntry: {

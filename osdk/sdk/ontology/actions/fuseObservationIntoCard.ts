@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace fuseObservationIntoCard {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bandId: {
-      displayName: 'BandId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -22,12 +22,6 @@ export namespace fuseObservationIntoCard {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    cardVersion: {
-      displayName: 'CardVersion';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,17 +35,17 @@ export namespace fuseObservationIntoCard {
       nullable: false;
       type: 'boolean';
     };
+    entryId: {
+      displayName: 'EntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -65,11 +59,29 @@ export namespace fuseObservationIntoCard {
       nullable: true;
       type: 'boolean';
     };
-    resilienceScore: {
-      displayName: 'ResilienceScore';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publishedAt: {
+      displayName: 'PublishedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resilienceAssessment: {
+      displayName: 'ResilienceAssessment';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     runId: {
       displayName: 'RunId';
@@ -77,11 +89,17 @@ export namespace fuseObservationIntoCard {
       nullable: true;
       type: 'string';
     };
-    spreadRatio: {
-      displayName: 'SpreadRatio';
+    spreadSummary: {
+      displayName: 'SpreadSummary';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    title: {
+      displayName: 'Title';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +116,38 @@ export namespace fuseObservationIntoCard {
   };
 
   /**
-   * Synthesizes a new buyer-transparency card by fusing a Kakaku observation with its associated Mitooshi forecast band, computing spread ratio and resilience score.
+   * Fuses a Kakaku price observation with associated Mitooshi forecast bands into a buyer transparency card draft.
    */
   export interface Params {
-    readonly bandId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly cardId: ActionParam.PrimitiveType<'string'>;
-
-    readonly cardVersion?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly resilienceScore: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resilienceAssessment: ActionParam.PrimitiveType<'string'>;
 
     readonly runId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly spreadRatio: ActionParam.PrimitiveType<'double'>;
+    readonly spreadSummary: ActionParam.PrimitiveType<'string'>;
+
+    readonly title: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,7 +157,7 @@ export namespace fuseObservationIntoCard {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Synthesizes a new buyer-transparency card by fusing a Kakaku observation with its associated Mitooshi forecast band, computing spread ratio and resilience score.
+     * Fuses a Kakaku price observation with associated Mitooshi forecast bands into a buyer transparency card draft.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: fuseObservationIntoCard.Params,
@@ -148,32 +172,35 @@ export namespace fuseObservationIntoCard {
 }
 
 /**
- * Synthesizes a new buyer-transparency card by fusing a Kakaku observation with its associated Mitooshi forecast band, computing spread ratio and resilience score.
+ * Fuses a Kakaku price observation with associated Mitooshi forecast bands into a buyer transparency card draft.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [bandId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} cardId
- * @param {ActionParam.PrimitiveType<"integer">} [cardVersion]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"double">} resilienceScore
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} resilienceAssessment
  * @param {ActionParam.PrimitiveType<"string">} [runId]
- * @param {ActionParam.PrimitiveType<"double">} spreadRatio
+ * @param {ActionParam.PrimitiveType<"string">} spreadSummary
+ * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface fuseObservationIntoCard extends ActionDefinition<fuseObservationIntoCard.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'fuseObservationIntoCard';
-    description: 'Synthesizes a new buyer-transparency card by fusing a Kakaku observation with its associated Mitooshi forecast band, computing spread ratio and resilience score.';
-    displayName: 'Fuse Observation into Card';
+    description: 'Fuses a Kakaku price observation with associated Mitooshi forecast bands into a buyer transparency card draft.';
+    displayName: 'Fuse Observation Into Card';
     modifiedEntities: {
       BuyerTransparencyCard: {
         created: true;
