@@ -15,8 +15,10 @@ export {
   AuditLogEntry,
   BuyerTransparencyCard,
   CohortMembership,
+  RepositoryAnchor,
   KakakuObservation,
   MitooshiForecastBand,
+  SekaiShushuDomain,
   SynthesisPipelineRun,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MitooshiForecastBand } from './MitooshiForecastBand.js';
+import type { SynthesisPipelineRun } from './SynthesisPipelineRun.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +19,35 @@ import type {
 
 export namespace KakakuObservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
+    | 'isAnomalous'
     | 'observationId'
     | 'observationTimestamp'
     | 'observedPrice'
+    | 'ontologyVerificationState'
     | 'productCategory'
+    | 'repositoryAnchorId'
     | 'sourceRegion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly feedingBands: MitooshiForecastBand.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly sourceObservations: SynthesisPipelineRun.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,9 +75,9 @@ export namespace KakakuObservation {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'IsAnomalous'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly isAnomalous: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -86,9 +99,21 @@ export namespace KakakuObservation {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProductCategory'
      */
     readonly productCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +162,7 @@ export interface KakakuObservation extends $ObjectTypeDefinition {
     strictProps: KakakuObservation.StrictProps;
     requiredProps: 'observationId';
     apiName: 'KakakuObservation';
-    description: 'A single aggregate price observation sourced from the Kakaku dataset, representing a point-in-time listing price for a product category.';
+    description: 'A single aggregate price observation sourced from the Kakaku.com feed, representing observed market pricing for a product category.';
     displayName: 'Kakaku Price Observation';
     icon: {
       type: 'blueprint';
@@ -146,18 +171,26 @@ export interface KakakuObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      feedingBands: $ObjectMetadata.Link<MitooshiForecastBand, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      sourceObservations: $ObjectMetadata.Link<SynthesisPipelineRun, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'observationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +218,9 @@ export interface KakakuObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'IsAnomalous'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isAnomalous: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +242,21 @@ export interface KakakuObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProductCategory'
        */
       productCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

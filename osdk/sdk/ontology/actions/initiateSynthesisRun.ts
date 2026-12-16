@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateSynthesisRun {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    bandCount: {
+      displayName: 'BandCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    bandId: {
+      displayName: 'BandId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -53,14 +71,26 @@ export namespace initiateSynthesisRun {
       nullable: true;
       type: 'integer';
     };
-    runId: {
-      displayName: 'RunId';
+    observationId: {
+      displayName: 'ObservationId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    seedSnapshotId: {
-      displayName: 'SeedSnapshotId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    runId: {
+      displayName: 'RunId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -74,7 +104,7 @@ export namespace initiateSynthesisRun {
     status: {
       displayName: 'Status';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,9 +122,15 @@ export namespace initiateSynthesisRun {
   };
 
   /**
-   * Creates a new synthesis pipeline run from a deterministic seed snapshot, setting status to 'pending'.
+   * Creates a new synthesis pipeline run in 'initiated' status, specifying observation and band selection criteria.
    */
   export interface Params {
+    readonly bandCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly bandId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -109,13 +145,17 @@ export namespace initiateSynthesisRun {
 
     readonly observationCount?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly runId: ActionParam.PrimitiveType<'string'>;
+    readonly observationId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly seedSnapshotId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly runId: ActionParam.PrimitiveType<'string'>;
 
     readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +165,7 @@ export namespace initiateSynthesisRun {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new synthesis pipeline run from a deterministic seed snapshot, setting status to 'pending'.
+     * Creates a new synthesis pipeline run in 'initiated' status, specifying observation and band selection criteria.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateSynthesisRun.Params,
@@ -140,12 +180,15 @@ export namespace initiateSynthesisRun {
 }
 
 /**
- * Creates a new synthesis pipeline run from a deterministic seed snapshot, setting status to 'pending'.
+ * Creates a new synthesis pipeline run in 'initiated' status, specifying observation and band selection criteria.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} [bandCount]
+ * @param {ActionParam.PrimitiveType<"string">} [bandId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -153,17 +196,19 @@ export namespace initiateSynthesisRun {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} [membershipId]
  * @param {ActionParam.PrimitiveType<"integer">} [observationCount]
+ * @param {ActionParam.PrimitiveType<"string">} [observationId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"string">} seedSnapshotId
  * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateSynthesisRun extends ActionDefinition<initiateSynthesisRun.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateSynthesisRun';
-    description: "Creates a new synthesis pipeline run from a deterministic seed snapshot, setting status to 'pending'.";
+    description: "Creates a new synthesis pipeline run in 'initiated' status, specifying observation and band selection criteria.";
     displayName: 'Initiate Synthesis Run';
     modifiedEntities: {
       SynthesisPipelineRun: {

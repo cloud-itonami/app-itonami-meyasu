@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SynthesisPipelineRun } from './SynthesisPipelineRun.js';
+import type { BuyerTransparencyCard } from './BuyerTransparencyCard.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace AuditLogEntry {
   export type PropertyKeys =
+    | 'actionType'
     | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entryId'
-    | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isImmutable'
     | 'occurredAt'
-    | 'payloadHash'
-    | 'runId'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditedRun: $SingleLinkAccessor<SynthesisPipelineRun>;
+    readonly auditedArtifacts: BuyerTransparencyCard.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ActionType'
+     */
+    readonly actionType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ActorId'
      */
     readonly actorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +77,6 @@ export namespace AuditLogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EventType'
-     */
-    readonly eventType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +89,33 @@ export namespace AuditLogEntry {
     /**
      *   property status: active
      *
+     *   display name: 'IsImmutable'
+     */
+    readonly isImmutable: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OccurredAt'
      */
     readonly occurredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'PayloadDigest'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface AuditLogEntry extends $ObjectTypeDefinition {
     strictProps: AuditLogEntry.StrictProps;
     requiredProps: 'entryId';
     apiName: 'AuditLogEntry';
-    description: 'An immutable audit record capturing a governance-relevant event in the Meyasu synthesis lifecycle.';
+    description: 'An immutable audit record capturing governance actions, data lineage, and provenance for transparency and compliance.';
     displayName: 'Audit Log Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface AuditLogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditedRun: $ObjectMetadata.Link<SynthesisPipelineRun, false>;
+      auditedArtifacts: $ObjectMetadata.Link<BuyerTransparencyCard, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entryId';
@@ -161,9 +182,21 @@ export interface AuditLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActionType'
+       */
+      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ActorId'
        */
       actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +218,6 @@ export interface AuditLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventType'
-       */
-      eventType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +230,33 @@ export interface AuditLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsImmutable'
+       */
+      isImmutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OccurredAt'
        */
       occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'PayloadDigest'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

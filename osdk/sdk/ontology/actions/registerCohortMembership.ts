@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerCohortMembership {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    cohortLabel: {
-      displayName: 'CohortLabel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cohortId: {
+      displayName: 'CohortId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -44,7 +50,7 @@ export namespace registerCohortMembership {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     joinedAt: {
@@ -53,16 +59,28 @@ export namespace registerCohortMembership {
       nullable: false;
       type: 'timestamp';
     };
-    memberCount: {
-      displayName: 'MemberCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     membershipId: {
       displayName: 'MembershipId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    participantId: {
+      displayName: 'ParticipantId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +98,12 @@ export namespace registerCohortMembership {
   };
 
   /**
-   * Registers a new cohort membership record linking a buyer cohort to the synthesis pipeline for integration testing.
+   * Registers a new participant to a synthesis cohort, establishing egress permissions and activation status.
    */
   export interface Params {
-    readonly cohortLabel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cohortId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -93,13 +113,17 @@ export namespace registerCohortMembership {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly joinedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly memberCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly membershipId: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly participantId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerCohortMembership {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new cohort membership record linking a buyer cohort to the synthesis pipeline for integration testing.
+     * Registers a new participant to a synthesis cohort, establishing egress permissions and activation status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerCohortMembership.Params,
@@ -124,28 +148,31 @@ export namespace registerCohortMembership {
 }
 
 /**
- * Registers a new cohort membership record linking a buyer cohort to the synthesis pipeline for integration testing.
+ * Registers a new participant to a synthesis cohort, establishing egress permissions and activation status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} cohortLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} cohortId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"timestamp">} joinedAt
- * @param {ActionParam.PrimitiveType<"integer">} [memberCount]
  * @param {ActionParam.PrimitiveType<"string">} membershipId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} participantId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerCohortMembership extends ActionDefinition<registerCohortMembership.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerCohortMembership';
-    description: 'Registers a new cohort membership record linking a buyer cohort to the synthesis pipeline for integration testing.';
+    description: 'Registers a new participant to a synthesis cohort, establishing egress permissions and activation status.';
     displayName: 'Register Cohort Membership';
     modifiedEntities: {
       CohortMembership: {
